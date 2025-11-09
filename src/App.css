@@ -1,38 +1,133 @@
-.App {
+/* ===== Global Styles ===== */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+  color: #fff;
+}
+
+/* ===== Wrapper ===== */
+.TodoWrapper {
+  background: #222;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+  width: 400px;
+  max-width: 90%;
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.TodoWrapper h1 {
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 1px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* ===== Todo Form ===== */
+.TodoForm {
   display: flex;
-  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.todo-input {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  color: #333;
+}
+
+.todo-btn {
+  background-color: #6c63ff;
+  border: none;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.todo-btn:hover {
+  background-color: #5b52f5;
+}
+
+/* ===== Todo Item ===== */
+.Todo {
+  background: #333;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  padding: 12px 15px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  transition: transform 0.2s ease, background 0.2s ease;
 }
 
-.App-link {
-  color: #61dafb;
+.Todo:hover {
+  background: #3e3e3e;
+  transform: scale(1.02);
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.Todo p {
+  margin: 0;
+  flex: 1;
+  text-align: left;
+  cursor: pointer;
+  word-wrap: break-word;
+  transition: color 0.3s ease;
+}
+
+/* Completed tasks */
+.completed {
+  text-decoration: line-through;
+  color: #999;
+}
+
+/* ===== Icons ===== */
+svg {
+  margin-left: 12px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+svg:hover {
+  transform: scale(1.2);
+  color: #6c63ff;
+}
+
+/* ===== Edit Form ===== */
+.TodoForm input.todo-input::placeholder {
+  color: #aaa;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 480px) {
+  .TodoWrapper {
+    width: 90%;
+    padding: 20px;
   }
-  to {
-    transform: rotate(360deg);
+
+  .todo-input {
+    font-size: 14px;
+    padding: 8px 10px;
+  }
+
+  .todo-btn {
+    font-size: 14px;
+    padding: 8px 10px;
   }
 }
